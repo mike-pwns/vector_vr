@@ -1,2 +1,2 @@
 # vector_vr
-what happens when my lazy ass needs to make a physics summative 
+physics summative - my ass was too lazy to make physical contraption so we got this
