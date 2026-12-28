@@ -10,7 +10,7 @@ This was just a vr app for my physics summative in high school. Last time i ever
 - meta quest 2
 - godot v4.4.1 stable (when building)
 - adb for installing onto headset
-- claude (i think this was the first project i used claude for.. ever!! *free verstion\* )
+- claude (i think this was the first project i used claude for.. ever!!! *free verstion\* )
 
 ## what this is
 
