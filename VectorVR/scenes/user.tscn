@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3 uid="uid://bkfaxgc2mafj"]
+
+[ext_resource type="Script" uid="uid://bjvc4dl4bdltp" path="res://scripts/xr_control_logic.gd" id="1_e81rn"]
+[ext_resource type="FontFile" uid="uid://ddr80kn5lbdxq" path="res://assets/vcr_font.ttf" id="2_dekx4"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="2_e81rn"]
+[ext_resource type="PackedScene" uid="uid://bx1xdisoqo1f6" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_tac_glove_low.tscn" id="2_s8n3g"]
+[ext_resource type="PackedScene" uid="uid://chumpejwiub7f" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_tac_glove_low.tscn" id="4_dekx4"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="7_205wt"]
+
+[node name="user" type="Node3D"]
+
+[node name="Controller" type="XROrigin3D" parent="."]
+script = ExtResource("1_e81rn")
+
+[node name="Camera" type="XRCamera3D" parent="Controller"]
+
+[node name="Slowed_Label" type="Label3D" parent="Controller/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, -0.107, -0.35)
+visible = false
+pixel_size = 0.0005
+modulate = Color(1, 1, 1, 0.45882353)
+text = "<SLOWED>"
+font = ExtResource("2_dekx4")
+
+[node name="Paused_Label" type="Label3D" parent="Controller/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.107, -0.35)
+visible = false
+pixel_size = 0.0005
+modulate = Color(1, 1, 1, 0.9647059)
+text = "<PAUSED>"
+font = ExtResource("2_dekx4")
+
+[node name="LeftController" type="XRController3D" parent="Controller"]
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="Controller/LeftController" instance=ExtResource("2_s8n3g")]
+
+[node name="PickupFunction" parent="Controller/LeftController/LeftHand" instance=ExtResource("2_e81rn")]
+
+[node name="RightController" type="XRController3D" parent="Controller"]
+tracker = &"right_hand"
+
+[node name="RightHand" parent="Controller/RightController" instance=ExtResource("4_dekx4")]
+
+[node name="PickupFunction" parent="Controller/RightController/RightHand" instance=ExtResource("2_e81rn")]
+
+[node name="PlayerBody" parent="Controller" instance=ExtResource("7_205wt")]
