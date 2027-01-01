@@ -56,14 +56,13 @@ Too bad I won't take more physics. "Take more in uni" you might be thinking - he
 ![tablet back](screenshots/tablet-back.png)
 
 ### pause time, throw the ball around!
-![paused](screenshots/paused1.png)
-![paused, second view](screenshots/paused2.png)
+![slowed](screenshots/throwingandpausing.gif)
 
 ### slow down time
-![slowed](screenshots/slowed.png)
+![slowed](screenshots/slowing.gif)
 
 ### normal vector responds to surface
-![normal force](screenshots/normal-force.png)
+![normal force](screenshots/normalforce.gif)
 
 
 ## setup / running this (for physics enthusiasts)
